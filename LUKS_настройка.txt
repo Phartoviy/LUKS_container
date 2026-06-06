@@ -1,0 +1,41 @@
+создание раздела
+1 - sudo cryptsetup luksFormat /dev/sda
+
+открыть раздел
+2 - sudo cryptsetup luksOpen /dev/sda backup2
+
+посмотреть статус
+3 - sudo cryptsetup -v status backup2
+
+отформатировать носитель(заполнить нулями) // работать может несколько часов, повышает безопасноть
+4 - dd if=/dev/zero of=/dev/mapper/backup2 status=progress
+
+создать файловую систему
+5 - sudo mkfs.ext4 /dev/mapper/backup2
+
+примонтировать флешку
+6 - sudo mount /dev/mapper/backup2 /home/user/mnt/
+
+сменить права на своего пользователя
+7 - sudo chown -R $USER:$USER /home/user/mnt/
+
+8 - теперь можно работатьс носителем
+
+когда закончили можно отмонтировать
+9 - sudo umount /home/user/mnt/
+
+отключить флешку
+10 - sudo cryptsetup luksClose backup2
+
+
+
+Дальше если хотим снова использовать
+подключим флешку
+
+открыть раздел
+1 - sudo cryptsetup luksOpen /dev/sda backup2
+
+примонтировать флешку
+2 - sudo mount /dev/mapper/backup2 /home/phartoviy/mnt/
+
+и используем
